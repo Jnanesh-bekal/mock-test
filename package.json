@@ -1,0 +1,20 @@
+{
+  "name": "sorm-mock-test",
+  "version": "1.0.0",
+  "description": "SORM Mock Test System - Vercel Deployment",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cheerio": "^1.0.0-rc.12",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "mammoth": "^1.12.3"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "nodemon": "^3.0.1"
+  }
+}
