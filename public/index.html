@@ -1,176 +1,773 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="hero-active">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goteshwaraie — Professional Certification Prep</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS with CDN Configuration -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        serif: ['Playfair Display', 'Georgia', 'serif'],
-                        mono: ['JetBrains Mono', 'Courier New', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                            950: '#172554',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Goteshwaraie — NISM Certification Prep</title>
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Libre+Caslon+Display&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
 
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: #1d4ed8;
-            color: #0f172a;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
+  <!-- Font Awesome Icons (for mock test, sets, search & team views) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-        /* Original Illustrated Blue World Background */
-        .hero-bg {
-            background-image: url('hero-bg.png');
-            background-size: cover;
-            background-position: center top;
-            background-repeat: no-repeat;
-            background-color: #1d4ed8;
-        }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
-        /* Subpage Gradient Environment */
-        .gradient-subpage-bg {
-            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 40%, #0369a1 80%, #0f172a 100%);
+  <!-- Tailwind Config with Design System Colors -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: '#0b1326',
+            'surface-dim': '#0b1326',
+            'surface-bright': '#31394d',
+            'surface-container-lowest': '#060e20',
+            'surface-container-low': '#131b2e',
+            surfaceContainer: '#171f33',
+            'surface-container': '#171f33',
+            surfaceContainerHigh: '#222a3d',
+            'surface-container-high': '#222a3d',
+            'surface-container-highest': '#2d3449',
+            'surface-variant': '#2d3449',
+            'surface-tint': '#b7c4ff',
+            onSurface: '#dae2fd',
+            'on-surface': '#dae2fd',
+            onSurfaceVariant: '#c4c5d7',
+            'on-surface-variant': '#c4c5d7',
+            'inverse-surface': '#dae2fd',
+            'inverse-on-surface': '#283044',
+            outline: '#8e90a0',
+            'outline-variant': '#434655',
+            primary: '#b7c4ff',
+            primaryContainer: '#1d4ed8',
+            'primary-container': '#1d4ed8',
+            onPrimary: '#002682',
+            'on-primary': '#002682',
+            'on-primary-container': '#cad3ff',
+            'primary-fixed': '#dce1ff',
+            'primary-fixed-dim': '#b7c4ff',
+            'on-primary-fixed': '#001551',
+            'on-primary-fixed-variant': '#0039b5',
+            'inverse-primary': '#2151da',
+            secondary: '#b4c5ff',
+            'on-secondary': '#002a78',
+            secondaryContainer: '#0053db',
+            'secondary-container': '#0053db',
+            'on-secondary-container': '#cdd7ff',
+            'secondary-fixed': '#dbe1ff',
+            'secondary-fixed-dim': '#b4c5ff',
+            'on-secondary-fixed': '#00174b',
+            'on-secondary-fixed-variant': '#003ea8',
+            tertiary: '#4edea3',
+            'on-tertiary': '#003824',
+            'tertiary-container': '#006a48',
+            'on-tertiary-container': '#60eeb1',
+            'tertiary-fixed': '#6ffbbe',
+            'tertiary-fixed-dim': '#4edea3',
+            'on-tertiary-fixed': '#002113',
+            'on-tertiary-fixed-variant': '#005236',
+            error: '#ffb4ab',
+            'on-error': '#690005',
+            'error-container': '#93000a',
+            'on-error-container': '#ffdad6',
+            background: '#0b1326',
+            'on-background': '#dae2fd',
+            brand: {
+              50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe',
+              300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6',
+              600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af',
+              900: '#1e3a8a', 950: '#172554'
+            },
+            accentSuccess: '#10b981',
+            'accent-success': '#10b981',
+            accentWarning: '#f59e0b',
+            'accent-warning': '#f59e0b',
+            sanskritSanskarStart: '#ea580c',
+            sanskritSanskarEnd: '#dc2626',
+            sanskritSevaStart: '#ec4899',
+            sanskritSevaEnd: '#e11d48',
+            sanskritSanskritiStart: '#a855f7',
+            sanskritSanskritiEnd: '#4f46e5',
+            sanskritSamarpanStart: '#0284c7',
+            sanskritSamarpanEnd: '#06b6d4'
+          },
+          fontFamily: {
+            serif: ['"Libre Caslon Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            display: ['"Playfair Display"', 'Georgia', 'serif']
+          }
         }
+      }
+    }
+  </script>
 
-        /* Premium Floating Island Glass Panel */
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.22);
-            backdrop-filter: blur(24px) saturate(160%);
-            -webkit-backdrop-filter: blur(24px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            box-shadow: 0 16px 40px -10px rgba(0, 32, 96, 0.12), 0 1px 0 0 rgba(255, 255, 255, 0.5) inset;
-            border-radius: 24px;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
 
-        .glass-panel:hover {
-            background: rgba(255, 255, 255, 0.28);
-            border-color: rgba(255, 255, 255, 0.65);
-            transform: translateY(-4px);
-            box-shadow: 0 24px 50px -12px rgba(0, 32, 96, 0.2), 0 1px 0 0 rgba(255, 255, 255, 0.7) inset;
-        }
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Floating Nav Glass Pill */
-        .nav-pill-glass {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 0 10px 30px -5px rgba(0, 32, 96, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.5);
-        }
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.88);
+      --font-serif: 'Libre Caslon Display', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-        /* Floating Hero Notification Badges */
-        .glass-float-badge {
-            background: rgba(255, 255, 255, 0.32);
-            backdrop-filter: blur(20px) saturate(170%);
-            -webkit-backdrop-filter: blur(20px) saturate(170%);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow: 0 10px 25px -5px rgba(0, 32, 96, 0.12), 0 1px 0 0 rgba(255, 255, 255, 0.4) inset;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-float-badge:hover {
-            transform: translateY(-2px) scale(1.02);
-            background: rgba(255, 255, 255, 0.42);
-            border-color: rgba(255, 255, 255, 0.75);
-            box-shadow: 0 16px 32px -6px rgba(0, 32, 96, 0.18);
-        }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #0b1326;
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        /* Frosted Statistic Cards */
-        .glass-stat-card {
-            background: rgba(255, 255, 255, 0.26);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 8px 24px -4px rgba(0, 32, 96, 0.08), 0 1px 0 0 rgba(255, 255, 255, 0.4) inset;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .glass-stat-card:hover {
-            background: rgba(255, 255, 255, 0.34);
-            border-color: rgba(255, 255, 255, 0.65);
-            transform: translateY(-2px);
-        }
+    html.hero-active, body.hero-active {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      user-select: none;
+    }
 
-        /* Subtle Float Animation */
-        @keyframes gentle-float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float-1 {
-            animation: gentle-float 4.5s ease-in-out infinite;
-        }
-        .animate-float-2 {
-            animation: gentle-float 5.2s ease-in-out infinite 0.7s;
-        }
-        .animate-float-3 {
-            animation: gentle-float 4.8s ease-in-out infinite 1.4s;
-        }
+    /* Fixed 3D Showcase Stage */
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 65% 35%, #0d162d 0%, #060b1a 45%, #020409 100%);
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0f172a;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.25);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.45);
-        }
+    .bg-glow-1 {
+      position: absolute;
+      top: -10vh;
+      left: 15vw;
+      width: 50vw;
+      height: 50vh;
+      background: radial-gradient(circle, rgba(30, 64, 175, 0.12) 0%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        /* Option card on test stage */
-        .option-card {
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .option-card:hover {
-            border-color: #2563eb;
-            background: rgba(37, 99, 235, 0.04);
-        }
-    </style>
+    .bg-glow-2 {
+      position: absolute;
+      bottom: -15vh;
+      right: 10vw;
+      width: 55vw;
+      height: 55vh;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Hero Nav (z 5) — scoped so subpage sticky navbars are unaffected */
+    #stage nav.hero-nav {
+      position: absolute;
+      top: 4.6vh;
+      left: 23.3vw;
+      right: 23.4vw;
+      height: 4.4vh;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: max(11px, 0.78vw);
+      opacity: 0;
+      transform: translateY(-1.2vh);
+      animation: navFade 900ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
+    }
+
+    @keyframes navFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75vw;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-mark {
+      position: relative;
+      width: 2.1vw;
+      height: 2.4vw;
+      min-width: 28px;
+      min-height: 32px;
+      background: linear-gradient(135deg, #d4af37, #996515);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3), inset 0 1px 1px rgba(255,255,255,0.4);
+    }
+
+    .logo-mark::after {
+      content: '';
+      position: absolute;
+      left: 32%;
+      top: 18%;
+      width: 24%;
+      height: 64%;
+      background: #110e0a;
+      border-radius: 1px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: max(17px, 1.55vw);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .brand-tag {
+      font-family: var(--font-sans);
+      font-size: max(8px, 0.6vw);
+      font-weight: 500;
+      color: rgba(218, 226, 253, 0.7);
+      margin-top: 3px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 2.3vw;
+      margin-left: 2.4vw;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #dae2fd;
+      opacity: 0.88;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font: inherit;
+    }
+
+    .nav-link:hover {
+      opacity: 1;
+      color: #ffffff;
+    }
+
+    .nav-link svg {
+      width: 8px;
+      height: 6px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-dropdown-open svg {
+      transform: rotate(180deg);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 2.4vw;
+    }
+
+    .btn-pill {
+      background: linear-gradient(135deg, #ffffff, #e2e8f0);
+      color: #080e1c;
+      padding: 0.55vw 1.1vw;
+      border-radius: 0.4vw;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(255, 255, 255, 0.16);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(255, 255, 255, 0.28);
+    }
+
+    /* Glassmorphic Dropdown Menu */
+    .hero-dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      min-width: 250px;
+      background: rgba(11, 19, 38, 0.94);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+      z-index: 30;
+    }
+
+    /* Wordmark (z 1) */
+    .wordmark {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      --fs: min(46vh, 32vw);
+      top: calc(46.5vh - var(--fs) * 0.8);
+      font-family: var(--font-serif);
+      font-size: var(--fs);
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(183, 196, 255, 0.45) 50%, rgba(255, 255, 255, 0.05) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+      opacity: 0;
+      filter: blur(14px);
+    }
+
+    /* Three.js Canvas container (z 2) */
+    #webgl-container {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    #webgl-container.cursor-book {
+      cursor: pointer;
+    }
+
+    /* Modal Backdrop & Animation */
+    #book-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 8, 20, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 1.5rem;
+    }
+
+    #book-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #book-modal-card {
+      transform: scale(0.94) translateY(16px);
+      opacity: 0;
+      transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #book-modal-backdrop.active #book-modal-card {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    /* 3D Realistic Book Perspective in Modal */
+    .modal-3d-book-wrap {
+      perspective: 1200px;
+    }
+    .modal-3d-book {
+      transform: rotateY(-16deg) rotateX(3deg);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      box-shadow: -18px 24px 44px rgba(0,0,0,0.75), 0 2px 8px rgba(255,255,255,0.12) inset;
+    }
+    .modal-3d-book:hover {
+      transform: rotateY(-6deg) rotateX(1deg) scale(1.02);
+      box-shadow: -22px 32px 55px rgba(0,0,0,0.85), 0 3px 10px rgba(255,255,255,0.18) inset;
+    }
+
+    /* Subpage & Team Glassmorphic Styles (DESIGN.md palette) */
+    .gradient-subpage-bg {
+      background: radial-gradient(circle at 65% 20%, #171f33 0%, #0b1326 48%, #060e20 100%);
+    }
+
+    .glass-dark-panel {
+      background: rgba(23, 31, 51, 0.72);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.65), 0 1px 0 0 rgba(255, 255, 255, 0.18) inset;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-dark-panel-hover:hover {
+      background: rgba(34, 42, 61, 0.85);
+      border-color: rgba(183, 196, 255, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.78), 0 1px 0 0 rgba(255, 255, 255, 0.25) inset;
+    }
+
+    .glass-panel {
+      background: rgba(23, 31, 51, 0.76);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 1px 0 0 rgba(255, 255, 255, 0.2) inset;
+      border-radius: 24px;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-panel:hover {
+      background: rgba(34, 42, 61, 0.86);
+      border-color: rgba(183, 196, 255, 0.42);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75), 0 1px 0 0 rgba(255, 255, 255, 0.28) inset;
+    }
+
+    /* Subtle Float Animation */
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-1 {
+      animation: gentle-float 4.8s ease-in-out infinite;
+    }
+    .animate-float-2 {
+      animation: gentle-float 5.2s ease-in-out infinite 0.7s;
+    }
+    .animate-float-3 {
+      animation: gentle-float 4.8s ease-in-out infinite 1.4s;
+    }
+
+    /* Option card on test stage */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .option-card:hover {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.04);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060e20;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(183, 196, 255, 0.25);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(183, 196, 255, 0.45);
+    }
+
+    /* Mobile Responsive adjustments (<= 760px) */
+    @media (max-width: 760px) {
+      #stage nav.hero-nav {
+        left: 4vw;
+        right: 4vw;
+        top: 2.5vh;
+        height: auto;
+        padding: 8px 12px;
+      }
+      .nav-center, .nav-right .nav-link {
+        display: none;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-name {
+        font-size: 19px;
+      }
+      .brand-tag {
+        font-size: 8.5px;
+      }
+      .logo-mark {
+        width: 26px;
+        height: 30px;
+        min-width: 26px;
+        min-height: 30px;
+      }
+      .nav-right {
+        gap: 8px;
+      }
+      .btn-pill {
+        padding: 7px 10px;
+        border-radius: 6px;
+        font-size: 11px;
+      }
+      .wordmark {
+        --fs: 36vw;
+        top: 14vh;
+      }
+    }
+  </style>
 </head>
-<body class="selection:bg-blue-600 selection:text-white">
-    <div id="app"></div>
-    
-    <script src="config.js"></script>
-    <script src="app.js"></script>
+<body class="hero-active selection:bg-blue-600 selection:text-white">
+  <div id="stage">
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navigation -->
+    <nav class="hero-nav px-5 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)]">
+      <a class="brand" href="#" onclick="event.preventDefault(); renderHome();">
+        <div class="logo-mark"></div>
+        <div class="brand-text">
+          <span class="brand-name">Goteshwarai</span>
+          <span class="brand-tag">certifications</span>
+        </div>
+      </a>
+
+      <div class="nav-center relative">
+        <a class="nav-link" onclick="openTeamPage()">Team</a>
+
+        <div class="relative">
+          <button type="button" id="nav-mocks-btn" class="nav-link" onclick="toggleHeroDropdown('mocks')">
+            <span>Mocks</span>
+            <svg viewbox="0 0 10 6">
+              <path d="M1 1L5 5L9 1"></path>
+            </svg>
+          </button>
+          <div id="hero-dropdown-mocks" class="hero-dropdown hidden left-0 w-72">
+            <div class="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-primary/75">NISM Certification Tracks</div>
+            <button type="button" onclick="closeHeroDropdowns(); renderCategorySetsView('RA')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center justify-between transition-colors">
+              <span>Research Analyst</span><span class="font-mono text-[10px] text-primary/80">Series XV</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); renderCategorySetsView('SORM')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center justify-between transition-colors">
+              <span>Securities Operations &amp; Risk</span><span class="font-mono text-[10px] text-primary/80">Series VII</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); renderCategorySetsView('MFD')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center justify-between transition-colors">
+              <span>Mutual Fund Distributors</span><span class="font-mono text-[10px] text-primary/80">Series V-A</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); renderCategorySetsView('MB')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center justify-between transition-colors">
+              <span>Merchant Banking</span><span class="font-mono text-[10px] text-primary/80">Series IX</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); renderCategorySetsView('IA')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center justify-between transition-colors">
+              <span>Investment Adviser (L1)</span><span class="font-mono text-[10px] text-primary/80">Series X-A</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); renderCategorySetsView('EQ')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center justify-between transition-colors">
+              <span>Equity Derivatives</span><span class="font-mono text-[10px] text-primary/80">Series VIII</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <button type="button" id="nav-more-btn" class="nav-link" onclick="toggleHeroDropdown('more')">
+            <span>More</span>
+            <svg viewbox="0 0 10 6">
+              <path d="M1 1L5 5L9 1"></path>
+            </svg>
+          </button>
+          <div id="hero-dropdown-more" class="hero-dropdown hidden left-0 w-60">
+            <button type="button" onclick="closeHeroDropdowns(); renderSearch()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center gap-2.5 transition-colors">
+              <i class="fas fa-search text-primary w-4 text-center"></i>
+              <span>Search Question Pool</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); openModal('analytics')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center gap-2.5 transition-colors">
+              <i class="fas fa-chart-line text-tertiary w-4 text-center"></i>
+              <span>Performance Analytics</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); openModal('bookmarks')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center gap-2.5 transition-colors">
+              <i class="fas fa-bookmark text-amber-400 w-4 text-center"></i>
+              <span>Saved Bookmarks</span>
+            </button>
+            <button type="button" onclick="closeHeroDropdowns(); openModal('syllabus')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/10 text-xs text-onSurface flex items-center gap-2.5 transition-colors">
+              <i class="fas fa-book-open text-sky-400 w-4 text-center"></i>
+              <span>Curriculum &amp; Syllabus</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <a class="nav-link" onclick="openModal('dashboard')">Sign in</a>
+        <a class="btn-pill" href="#" onclick="event.preventDefault(); openModal('trackPicker');">Start Preparing</a>
+        <button type="button" onclick="openModal('mobileMenu')" aria-label="Menu"
+                class="md:hidden w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors">
+          <i class="fas fa-bars text-xs"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Wordmark -->
+    <h1 class="wordmark" id="wordmark">NISM</h1>
+
+    <!-- WebGL Canvas Container -->
+    <div id="webgl-container"></div>
+
+    <!-- Glassmorphic Book Preview Modal -->
+    <div id="book-modal-backdrop" aria-hidden="true" aria-modal="true" role="dialog">
+      <div class="relative w-full max-w-4xl rounded-2xl md:rounded-3xl overflow-hidden p-6 md:p-10 max-h-[92vh] overflow-y-auto" id="book-modal-card" style="background: rgba(11, 19, 38, 0.92); backdrop-filter: blur(32px) saturate(190%); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: rgba(0, 0, 0, 0.9) 0px 30px 70px -15px, rgba(183, 196, 255, 0.12) 0px 0px 50px, rgba(255, 255, 255, 0.28) 0px 1px 0px inset;">
+        <!-- Top-Right Close Button -->
+        <button aria-label="Close modal" class="absolute top-5 right-5 md:top-6 md:right-6 w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white/80 hover:text-white transition-all duration-200 z-10 focus:outline-none hover:rotate-90 hover:scale-105 shadow-[0_2px_12px_rgba(0,0,0,0.4)]" id="modal-close-btn">
+          <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </button>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+          <!-- Left: 3D Book Cover -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center modal-3d-book-wrap py-2">
+            <div class="relative group">
+              <div class="absolute -inset-6 rounded-3xl opacity-50 blur-3xl transition duration-500 bg-gradient-to-tr from-emerald-500/30 to-teal-700/20" id="modal-cover-halo"></div>
+              <div class="relative rounded-xl p-1.5 bg-gradient-to-b from-white/25 to-white/5 shadow-2xl">
+                <img alt="NISM Book Cover" id="modal-cover-img" class="modal-3d-book relative w-48 sm:w-56 md:w-60 rounded-lg shadow-[0_20px_45px_rgba(0,0,0,0.85)] object-cover border border-white/20 select-none pointer-events-none" />
+              </div>
+            </div>
+            <div class="mt-4 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 shadow-inner">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-[11px] font-mono text-white/80 tracking-wider uppercase">Official Hardbound Edition • 2025</span>
+            </div>
+          </div>
+
+          <!-- Right: Exam Details -->
+          <div class="md:col-span-7 flex flex-col space-y-4 text-left">
+            <!-- Badges -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="modal-series-badge" class="px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider font-mono uppercase border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">NISM SERIES IX</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium text-white/70 bg-white/5 border border-white/10">
+                National Institute of Securities Markets
+              </span>
+            </div>
+
+            <!-- Title -->
+            <div>
+              <h2 id="modal-title" class="text-2xl md:text-3xl font-serif text-white tracking-tight leading-snug drop-shadow-sm"></h2>
+              <p id="modal-subtitle" class="text-xs md:text-sm text-white/75 font-sans mt-1.5 leading-relaxed"></p>
+            </div>
+
+            <!-- Metrics Grid (All 6 Cards) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 py-1">
+              <div class="bg-white/[0.04] border border-white/[0.12] rounded-xl p-2.5 flex flex-col backdrop-blur-md">
+                <span class="text-[10px] text-white/50 uppercase font-mono tracking-wider">Passing Score</span>
+                <span id="modal-metric-pass" class="text-lg font-bold text-white mt-0.5">60%</span>
+                <span class="text-[9px] text-white/40 font-sans">Min. Requirement</span>
+              </div>
+              <div class="bg-white/[0.04] border border-white/[0.12] rounded-xl p-2.5 flex flex-col backdrop-blur-md">
+                <span class="text-[10px] text-white/50 uppercase font-mono tracking-wider">Questions</span>
+                <span id="modal-metric-mcq" class="text-lg font-bold text-white mt-0.5">100 MCQs</span>
+                <span class="text-[9px] text-white/40 font-sans">1 Mark Each</span>
+              </div>
+              <div class="bg-white/[0.04] border border-white/[0.12] rounded-xl p-2.5 flex flex-col backdrop-blur-md">
+                <span class="text-[10px] text-white/50 uppercase font-mono tracking-wider">Duration</span>
+                <span id="modal-metric-duration" class="text-lg font-bold text-white mt-0.5">120 Mins</span>
+                <span class="text-[9px] text-white/40 font-sans">2.0 Hours</span>
+              </div>
+              <div class="bg-white/[0.04] border border-white/[0.12] rounded-xl p-2.5 flex flex-col backdrop-blur-md">
+                <span class="text-[10px] text-white/50 uppercase font-mono tracking-wider">Negative Mark</span>
+                <span id="modal-metric-negative" class="text-lg font-bold text-rose-300 mt-0.5">25%</span>
+                <span class="text-[9px] text-white/40 font-sans">0.25 Mark Deducted</span>
+              </div>
+              <div class="bg-white/[0.04] border border-white/[0.12] rounded-xl p-2.5 flex flex-col backdrop-blur-md">
+                <span class="text-[10px] text-white/50 uppercase font-mono tracking-wider">Validity</span>
+                <span class="text-lg font-bold text-emerald-300 mt-0.5">3 Years</span>
+                <span class="text-[9px] text-white/40 font-sans">SEBI Certified</span>
+              </div>
+              <div class="bg-white/[0.04] border border-white/[0.12] rounded-xl p-2.5 flex flex-col backdrop-blur-md">
+                <span class="text-[10px] text-white/50 uppercase font-mono tracking-wider">Mode</span>
+                <span class="text-lg font-bold text-white mt-0.5">Online CBT</span>
+                <span class="text-[9px] text-white/40 font-sans">Test Center / Proctored</span>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <div class="bg-white/[0.03] border border-white/[0.08] rounded-xl p-3.5 space-y-2 font-sans">
+              <p id="modal-desc" class="text-xs text-white/80 leading-relaxed font-normal"></p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1.5 border-t border-white/[0.06] text-[11px] text-white/70">
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+                  </svg>
+                  <span>Full Chapter Bank &amp; Step-by-Step Solutions</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+                  </svg>
+                  <span>Real CBT Timed Exam Simulator with Analytics</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="pt-1 flex flex-col sm:flex-row gap-3">
+              <button id="modal-primary-btn" class="flex-1 px-5 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 text-white font-semibold text-xs md:text-sm hover:from-blue-500 hover:to-indigo-500 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_4px_22px_rgba(37,99,235,0.5)] hover:shadow-[0_6px_30px_rgba(37,99,235,0.7)] border border-blue-400/35 cursor-pointer">
+                <span>Start Mock Test</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+              </button>
+              <button id="modal-secondary-btn" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium text-xs md:text-sm transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.3)] hover:border-white/30 cursor-pointer">
+                <svg class="w-4 h-4 text-white/80" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                <span>Download Syllabus &amp; Guide</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Overlay Modal Container (for Analytics, Bookmarks, Dashboard, Track Picker, Syllabus) -->
+    <div id="hero-overlay-modal"></div>
+  </div>
+
+  <!-- Subpages Container (Exam Sets, CBT Test Simulator, Results, Search, Team) -->
+  <div id="app" class="hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="team-page.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
