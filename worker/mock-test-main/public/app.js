@@ -198,6 +198,98 @@ const SERIES_CONFIGS = [
     duration: '120 Mins',
     negative: '25%',
     desc: 'Covers Index & Stock Futures, Options payoffs, Greek parameters (Delta, Gamma, Vega, Theta), hedging and arbitrage strategies, clearing mechanics, SPAN margining, and derivative accounting.'
+  },
+  {
+    id: 'cd',
+    categoryCode: 'CD',
+    alias: ['CD', 'cd'],
+    seriesBadge: 'NISM SERIES XVI',
+    roman: 'XVI',
+    shortSeries: 'Series XVI',
+    title: 'Commodity\nDerivatives',
+    fullTitle: 'Commodity Derivatives Certification Examination',
+    subtitle: 'Covers commodity futures, cost-of-carry pricing, commodity options, hedging, warehouse delivery, and clearing regulations.',
+    themeColor: '#7c4a03',
+    accentYellow: '#d97706',
+    topTint: '#fef3c7',
+    badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    haloClass: 'from-amber-600/30 to-yellow-800/20',
+    imageSrc: '/covers/commodity-derivatives.jpg',
+    fallbackImageSrc: '/covers/commodity-derivatives.jpg',
+    passScore: '60%',
+    questions: '100 MCQs',
+    duration: '120 Mins',
+    negative: '25%',
+    desc: 'Comprehensive preparation for NISM Series XVI covering bullion, energy, and agro commodity markets, spot-futures arbitrage, Greeks, warehouse receipts, and delivery settlement.'
+  },
+  {
+    id: 'ia2',
+    categoryCode: 'IA2',
+    alias: ['IA2', 'ia2'],
+    seriesBadge: 'NISM SERIES X-B',
+    roman: 'X-B',
+    shortSeries: 'Series X-B',
+    title: 'Investment\nAdviser (Level 2)',
+    fullTitle: 'Investment Adviser (Level 2) Certification',
+    subtitle: 'Advanced wealth management, estate planning, retirement modeling, behavioral finance, and direct/indirect taxation.',
+    themeColor: '#581c87',
+    accentYellow: '#d97706',
+    topTint: '#f3e8ff',
+    badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+    haloClass: 'from-purple-600/30 to-fuchsia-800/20',
+    imageSrc: '/covers/investment-adviser-l2.jpg',
+    fallbackImageSrc: '/covers/investment-adviser-l2.jpg',
+    passScore: '60%',
+    questions: '100 MCQs',
+    duration: '120 Mins',
+    negative: '25%',
+    desc: 'Covers advanced risk & insurance analysis, HUF & trust estate planning, retirement corpus calculations, behavioral biases, and comprehensive Indian tax rules for RIAs.'
+  },
+  {
+    id: 'cur',
+    categoryCode: 'CUR',
+    alias: ['CUR', 'cur'],
+    seriesBadge: 'NISM SERIES I',
+    roman: 'I',
+    shortSeries: 'Series I',
+    title: 'Currency\nDerivatives',
+    fullTitle: 'Currency Derivatives Certification Examination',
+    subtitle: 'Foreign exchange markets, currency futures and options, interest rate parity, and RBI/SEBI FX regulations.',
+    themeColor: '#0e7490',
+    accentYellow: '#d97706',
+    topTint: '#cffafe',
+    badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+    haloClass: 'from-cyan-600/30 to-teal-800/20',
+    imageSrc: '/covers/currency-derivatives.jpg',
+    fallbackImageSrc: '/covers/currency-derivatives.jpg',
+    passScore: '60%',
+    questions: '100 MCQs',
+    duration: '120 Mins',
+    negative: '25%',
+    desc: 'Focuses on exchange rate quotation conventions, covered/uncovered interest rate parity, currency futures and options hedging, clearing, and regulatory compliance.'
+  },
+  {
+    id: 'ird',
+    categoryCode: 'IRD',
+    alias: ['IRD', 'ird'],
+    seriesBadge: 'NISM SERIES IV',
+    roman: 'IV',
+    shortSeries: 'Series IV',
+    title: 'Interest Rate\nDerivatives',
+    fullTitle: 'Interest Rate Derivatives Certification Examination',
+    subtitle: 'Fixed-income mathematics, yield curves, exchange-traded Interest Rate Futures (IRF), and interest rate swaps.',
+    themeColor: '#1e3a8a',
+    accentYellow: '#d97706',
+    topTint: '#dbeafe',
+    badgeClass: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+    haloClass: 'from-blue-600/30 to-indigo-800/20',
+    imageSrc: '/covers/interest-rate-derivatives.webp',
+    fallbackImageSrc: '/covers/interest-rate-derivatives.webp',
+    passScore: '60%',
+    questions: '100 MCQs',
+    duration: '120 Mins',
+    negative: '25%',
+    desc: 'Covers bond pricing, duration, convexity, conversion factors, cheapest-to-deliver (CTD) bonds, IRF hedging, and RBI/SEBI interest rate derivatives guidelines.'
   }
 ];
 window.SERIES_CONFIGS = SERIES_CONFIGS;
@@ -296,7 +388,7 @@ function renderTimeModeDropdown() {
   const opts = [
     { id: 'day', label: 'Day', icon: 'fa-sun' },
     { id: 'night', label: 'Night', icon: 'fa-moon' },
-    { id: 'noon', label: 'Noon', icon: 'fa-calendar' },
+    { id: 'afternoon', label: 'Afternoon', icon: 'fa-calendar' },
     { id: 'flow', label: 'Flow', icon: 'fa-water' },
   ];
   return `
@@ -448,6 +540,14 @@ async function fetchQuestions(setId) {
     file = '/data/mutual-funds-questions.json';
   } else if (currentState.currentCategory === 'IA' || (setId >= 44 && setId <= 49)) {
     file = '/data/investment-advisor-questions.json';
+  } else if (currentState.currentCategory === 'CD' || (setId >= 50 && setId <= 53)) {
+    file = '/data/commodity-derivatives-questions.json';
+  } else if (currentState.currentCategory === 'IA2' || (setId >= 54 && setId <= 57)) {
+    file = '/data/investment-adviser-l2-questions.json';
+  } else if (currentState.currentCategory === 'CUR' || setId === 58) {
+    file = '/data/currency-derivatives-questions.json';
+  } else if (currentState.currentCategory === 'IRD' || setId === 59) {
+    file = '/data/interest-rate-derivatives-questions.json';
   }
 
   try {
@@ -555,7 +655,11 @@ async function searchQuestions(query, setId = null) {
     '/data/research-analyst-questions.json',
     '/data/merchant-banking-questions.json',
     '/data/mutual-funds-questions.json',
-    '/data/investment-advisor-questions.json'
+    '/data/investment-advisor-questions.json',
+    '/data/commodity-derivatives-questions.json',
+    '/data/investment-adviser-l2-questions.json',
+    '/data/currency-derivatives-questions.json',
+    '/data/interest-rate-derivatives-questions.json'
   ];
   for (const f of files) {
     try {
@@ -745,6 +849,10 @@ function renderResearchAnalyst() { renderCategorySetsView('RA'); }
 function renderMerchantBanking() { renderCategorySetsView('MB'); }
 function renderMutualFunds() { renderCategorySetsView('MFD'); }
 function renderInvestmentAdvisor() { renderCategorySetsView('IA'); }
+function renderCommodityDerivatives() { renderCategorySetsView('CD'); }
+function renderInvestmentAdviserL2() { renderCategorySetsView('IA2'); }
+function renderCurrencyDerivatives() { renderCategorySetsView('CUR'); }
+function renderInterestRateDerivatives() { renderCategorySetsView('IRD'); }
 
 window.renderSets = renderSets;
 window.renderEquityDerivatives = renderEquityDerivatives;
@@ -752,6 +860,10 @@ window.renderResearchAnalyst = renderResearchAnalyst;
 window.renderMerchantBanking = renderMerchantBanking;
 window.renderMutualFunds = renderMutualFunds;
 window.renderInvestmentAdvisor = renderInvestmentAdvisor;
+window.renderCommodityDerivatives = renderCommodityDerivatives;
+window.renderInvestmentAdviserL2 = renderInvestmentAdviserL2;
+window.renderCurrencyDerivatives = renderCurrencyDerivatives;
+window.renderInterestRateDerivatives = renderInterestRateDerivatives;
 
 window.selectEquityDerivativesSet = (setId) => selectSet(setId);
 window.selectResearchAnalystSet = (setId) => selectSet(setId);

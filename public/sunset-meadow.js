@@ -777,7 +777,7 @@ const PUSH_ZETA = 0.22;
 const TIME_MODES = {
     day: { time: 9, cycle: false, length: 90 },
     night: { time: 22, cycle: false, length: 90 },
-    noon: { time: 12, cycle: false, length: 90 },
+    afternoon: { time: 15, cycle: false, length: 90 },
     flow: { time: 18, cycle: true, length: 90 },
 };
 export function mountSunsetMeadow(host, initialMode = 'flow') {
