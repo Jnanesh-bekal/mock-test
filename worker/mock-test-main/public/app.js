@@ -1,5 +1,6 @@
 // Goteshwaraie — Core Application Engine & Three.js 3D NISM Workbook Showcase
 // Combines the 3D Interactive Book Showcase with the full NISM Mock Test Simulator
+import { mountSunsetMeadow } from './sunset-meadow.js';
 
 const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:3000/api'
@@ -240,9 +241,93 @@ function showToast(message) {
 // -------------------------------------------------------------
 let threeAnimActive = false;
 let resetAnimClock = null;
+let sunsetMeadowInstance = null;
+let sunsetTimeMode = 'flow';
+
+function ensureSunsetMeadow() {
+  const bg = document.getElementById('sunset-meadow-bg');
+  const scrim = document.getElementById('sunset-meadow-scrim');
+  if (bg) {
+    bg.classList.remove('hidden');
+    if (!sunsetMeadowInstance) {
+      sunsetMeadowInstance = mountSunsetMeadow(bg, sunsetTimeMode);
+    }
+  }
+  if (scrim) {
+    if (currentState.view === 'test') {
+      scrim.classList.remove('hidden');
+    } else {
+      scrim.classList.add('hidden');
+    }
+  }
+}
+
+function destroySunsetMeadow() {
+  const bg = document.getElementById('sunset-meadow-bg');
+  const scrim = document.getElementById('sunset-meadow-scrim');
+  if (sunsetMeadowInstance) {
+    sunsetMeadowInstance.destroy();
+    sunsetMeadowInstance = null;
+  }
+  if (bg) bg.classList.add('hidden');
+  if (scrim) scrim.classList.add('hidden');
+}
+
+function setSunsetTimeMode(mode) {
+  sunsetTimeMode = mode;
+  if (sunsetMeadowInstance) {
+    sunsetMeadowInstance.setTimeMode(mode);
+  }
+  document.querySelectorAll('[data-sunset-mode-label]').forEach(el => {
+    el.textContent = mode;
+  });
+  document.querySelectorAll('[data-sunset-mode-opt]').forEach(btn => {
+    const isActive = btn.getAttribute('data-sunset-mode-opt') === mode;
+    btn.className = `w-full flex items-center gap-2 px-3 py-2 text-xs transition-all cursor-pointer ${
+      isActive
+        ? 'bg-gradient-to-r from-amber-500/25 to-orange-500/25 text-amber-200'
+        : 'text-white/85 hover:bg-white/10 hover:text-white'
+    }`;
+  });
+}
+window.setSunsetTimeMode = setSunsetTimeMode;
+
+function renderTimeModeDropdown() {
+  const opts = [
+    { id: 'day', label: 'Day', icon: 'fa-sun' },
+    { id: 'night', label: 'Night', icon: 'fa-moon' },
+    { id: 'noon', label: 'Noon', icon: 'fa-calendar' },
+    { id: 'flow', label: 'Flow', icon: 'fa-water' },
+  ];
+  return `
+    <div class="relative group">
+      <button type="button"
+              class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/85 hover:text-white hover:bg-white/20 transition-all text-xs font-medium cursor-pointer">
+        <i class="fas fa-water text-[11px]"></i>
+        <span data-sunset-mode-label class="capitalize">${sunsetTimeMode}</span>
+      </button>
+      <div class="absolute right-0 top-full mt-2 w-36 bg-slate-900/90 backdrop-blur-xl border border-white/25 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden z-50">
+        ${opts.map(opt => `
+          <button type="button"
+                  data-sunset-mode-opt="${opt.id}"
+                  onclick="setSunsetTimeMode('${opt.id}')"
+                  class="w-full flex items-center gap-2 px-3 py-2 text-xs transition-all cursor-pointer ${
+                    sunsetTimeMode === opt.id
+                      ? 'bg-gradient-to-r from-amber-500/25 to-orange-500/25 text-amber-200'
+                      : 'text-white/85 hover:bg-white/10 hover:text-white'
+                  }">
+            <i class="fas ${opt.icon} w-3.5 text-center"></i>
+            <span>${opt.label}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
 
 function showHeroView() {
   currentState.view = 'home';
+  destroySunsetMeadow();
   const stage = document.getElementById('stage');
   const appEl = document.getElementById('app');
   if (appEl) {
@@ -263,6 +348,7 @@ function showSubpageView(html) {
   closeHeroDropdowns();
   closeBookModal();
   threeAnimActive = false;
+  ensureSunsetMeadow();
 
   const stage = document.getElementById('stage');
   const appEl = document.getElementById('app');
@@ -511,7 +597,7 @@ function renderCategorySetsView(categoryCode) {
   const html = `
     <div class="min-h-screen gradient-subpage-bg text-onSurface pb-20 selection:bg-blue-500 selection:text-white">
       <!-- Top Navigation Bar -->
-      <nav class="bg-surfaceContainer/75 backdrop-blur-xl border-b border-white/15 sticky top-0 z-40 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+      <nav class="bg-slate-950/55 backdrop-blur-2xl border-b border-white/20 sticky top-0 z-40 shadow-lg">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <div class="flex items-center gap-4">
             <button onclick="renderHome()"
@@ -536,6 +622,7 @@ function renderCategorySetsView(categoryCode) {
             <div class="text-xs font-mono text-primary bg-brand-600/20 px-3 py-1 rounded-full border border-primary/30">
               ${cat.series}
             </div>
+            ${renderTimeModeDropdown()}
           </div>
         </div>
       </nav>
@@ -792,7 +879,7 @@ function renderTest() {
   const testHtml = `
     <div class="min-h-screen gradient-subpage-bg text-white flex flex-col selection:bg-blue-500 selection:text-white">
       <!-- Sticky Test Control Header -->
-      <header class="border-b border-white/15 bg-surfaceContainer/85 backdrop-blur-xl sticky top-0 z-40 px-6 py-3.5">
+      <header class="border-b border-white/20 bg-slate-950/55 backdrop-blur-2xl sticky top-0 z-40 px-6 py-3.5">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
           <div class="flex items-center gap-4">
             <button onclick="confirmExitTest()"
@@ -819,6 +906,7 @@ function renderTest() {
               <i class="fas fa-clock text-primary text-xs"></i>
               <span id="timer">${formatTime(currentState.timeRemaining)}</span>
             </div>
+            ${renderTimeModeDropdown()}
           </div>
         </div>
 
